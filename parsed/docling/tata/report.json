@@ -1,0 +1,72 @@
+{
+  "parser": "docling",
+  "pdf": "tata.pdf",
+  "pages_parsed": 180,
+  "parse_seconds": 156.5,
+  "section_source": "contents",
+  "sections_listed": 60,
+  "sections_not_located": [],
+  "header_footer_lines_removed": [
+    "#",
+    "# # electricals",
+    "general",
+    "know your vehicle",
+    "maintenance"
+  ],
+  "pages_without_section": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pages_without_printed_number": [
+    1
+  ],
+  "empty_pages_after_cleaning": [
+    4,
+    5,
+    38,
+    162,
+    163,
+    164
+  ],
+  "image_refs_in_md": 206,
+  "tables_in_md": 30,
+  "headings_in_md": 196,
+  "removed": {
+    "toc_tables": 10,
+    "tables_rows_reread_from_text_lines": 6,
+    "tables_read_as_drawn_boxes": 1,
+    "tables_rebuilt_from_ruling_lines": 10,
+    "tables_turned_into_pictures": 1,
+    "merged_split_sentences": 9,
+    "captions_from_next_line": 5,
+    "junk_picture_text": 16,
+    "small_images": 6,
+    "label_value_pages_rebuilt": 2,
+    "form_tables_empty_columns_dropped": 2,
+    "blank_form_tables": 3
+  },
+  "pages_still_flagged": [],
+  "flagged_or_fixed_pages": [
+    {
+      "pdf_page": 132,
+      "printed_page": "137",
+      "section": "5.1",
+      "flags": [],
+      "fix": "label_value_rows_rebuilt"
+    },
+    {
+      "pdf_page": 133,
+      "printed_page": "138",
+      "section": "5.1",
+      "flags": [],
+      "fix": "label_value_rows_rebuilt"
+    }
+  ],
+  "ocr": false,
+  "fix_seconds": 10.5,
+  "words_recovered_per_page": {},
+  "note": "parse_seconds includes Docling model loading"
+}
