@@ -5,7 +5,7 @@ Index chunks for hybrid search:  <folder>/chunks.jsonl  ->  Postgres table `chun
   * re-running for the same document replaces that document's rows
   * keyword search (BM25) is built by search.py from the stored text, using tokenize() below
 
-Needs:  pip install openai "psycopg[binary]" numpy rank-bm25
+Needs:  pip install openai "psycopg[binary]" numpy rank-bm25 snowballstemmer
         DATABASE_URL=postgresql://user:pass@host:5432/db   (database with the pgvector extension available)
         OPENAI_API_KEY                                      (environment or .env file)
 Usage:  python index.py parsed/docling/tata [--model text-embedding-3-large] [--dimensions 1536]
@@ -19,6 +19,9 @@ from pathlib import Path
 
 import numpy as np
 import psycopg
+import snowballstemmer
+
+STEMMER = snowballstemmer.stemmer("english")
 
 BATCH = 100         
 HNSW_MAX_DIMS = 2000    
@@ -26,16 +29,18 @@ HNSW_MAX_DIMS = 2000
 
 def load_env():
     try:
-        from dotenv import load_dotenv                   
+        from dotenv import load_dotenv                          #
         load_dotenv()
     except ImportError:
         pass
 
 
 def tokenize(text):
-    """Lower-case words and numbers for BM25. Same function must be used for queries (search.py imports it)."""
+    """Lower-case, stemmed words and numbers for BM25 ('nuts' -> 'nut', 'changing' -> 'chang').
+    Same function must be used for queries (search.py imports it)."""
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text.lower())      # 18,000 -> 18000
-    return re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", text)          # keeps 4.15, 0.5, m16, 75w
+    words = re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", text)          # keeps 4.15, 0.5, m16, 75w
+    return [STEMMER.stemWord(w) if w.isalpha() else w for w in words]   # codes and numbers unchanged
 
 
 def embed(texts, model, dimensions=None):
